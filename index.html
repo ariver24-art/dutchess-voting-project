@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="generator" content="Observable Framework v1.13.4">
+<title>Dutchess County Voting</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&amp;display=swap" crossorigin>
+<link rel="preload" as="style" href="./_observablehq/theme-air,near-midnight.b050d634.css">
+<link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&amp;display=swap" crossorigin>
+<link rel="stylesheet" type="text/css" href="./_observablehq/theme-air,near-midnight.b050d634.css">
+<link rel="modulepreload" href="./_observablehq/client.4e24e643.js">
+<link rel="modulepreload" href="./_observablehq/runtime.13bc3751.js">
+<link rel="modulepreload" href="./_observablehq/stdlib.3a5bae2b.js">
+<link rel="icon" href="./_file/observable.1af93621.png" type="image/png" sizes="32x32">
+<script type="module">
+
+import "./_observablehq/client.4e24e643.js";
+
+</script>
+</head>
+<body>
+<input id="observablehq-sidebar-toggle" type="checkbox" title="Toggle sidebar">
+<label id="observablehq-sidebar-backdrop" for="observablehq-sidebar-toggle"></label>
+<nav id="observablehq-sidebar">
+  <ol>
+    <label id="observablehq-sidebar-close" for="observablehq-sidebar-toggle"></label>
+    <li class="observablehq-link observablehq-link-active"><a href="./">Dutchess County Voting</a></li>
+  </ol>
+  <ol>
+    <li class="observablehq-link"><a href="./a7929e829bd4f146">Presidential Voting Patterns in Dutchess County, New York (1996-2024)</a></li>
+  </ol>
+</nav>
+<script>{const e=document.querySelector("#observablehq-sidebar"),o=document.querySelector("#observablehq-sidebar-toggle"),r=sessionStorage.getItem("observablehq-sidebar");r?o.checked=r==="true":o.indeterminate=!0;for(const t of document.querySelectorAll("#observablehq-sidebar summary")){const s=t.parentElement;switch(sessionStorage.getItem(`observablehq-sidebar:${t.textContent}`)){case"true":s.open=!0;break;case"false":s.classList.contains("observablehq-section-active")||(s.open=!1);break}}addEventListener("beforeunload",()=>sessionStorage.setItem("observablehq-sidebar-scrolly",`${e.scrollTop}`));const a=sessionStorage.getItem("observablehq-sidebar-scrolly");a!=null&&(e.style.cssText="overflow: hidden;",e.scrollTop=+a,e.style.cssText="");}</script>
+<div id="observablehq-center">
+<main id="observablehq-main" class="observablehq">
+<div class="hero">
+  <h1>How Dutchess County Votes</h1>
+  <h2>Presidential Elections, 1996-2024</h2>
+  <p><em>INFO 616: Programming Interactive Visualizations | Fall 2026</em></p><p>
+  <a href="./a7929e829bd4f146">Explore the Visualizations<span style="display: inline-block; margin-left: 0.25rem;">↗︎</span></a>
+</p></div>
+<h2 id="about-this-project" tabindex="-1"><a class="observablehq-header-anchor" href="#about-this-project">About This Project</a></h2>
+<p>Inspired by the 2026 midterm election particularly the results in Dutchess County, New York, this project explores how presidential voting patterns and political party enrollment have changed in the county from 1996 to 2024. By examining presidential election results alongside Democratic and Republican voter enrollment data, I hope to develop a broader historical perspective on the county's evolving political landscape. I also examine results across the county's twenty-two municipalities to see how voting patterns differ geographically and how those local patterns have changed over time.</p>
+<h2 id="research-question" tabindex="-1"><a class="observablehq-header-anchor" href="#research-question">Research Question</a></h2>
+<p><em>How have presidential voting patterns in Dutchess County changed from 1996 to 2024?</em></p>
+<h2 id="explore-the-project" tabindex="-1"><a class="observablehq-header-anchor" href="#explore-the-project">Explore the Project</a></h2>
+<p>The project includes three interactive visualizations:</p>
+<ol>
+<li><strong>Presidential Election Results:</strong> Examines Democratic, Republican, and third-party presidential votes across eight election cycles.</li>
+<li><strong>Voter Enrollment:</strong> Explores changes in Democratic and Republican voter registration over time.</li>
+<li><strong>Municipal Voting Patterns:</strong> Compares presidential vote shares across Dutchess County's municipalities in 1996 and 2024.</li>
+</ol>
+<hr>
+<hr>
+<p><strong>Project by:</strong> Aracely Rivera<br>
+<strong>Institution:</strong> Pratt Institute, School of Information<br>
+<strong>Course:</strong> INFO 616: Programming Interactive Visualizations | Fall 2026</p>
+<p><strong>Visualization tools:</strong> D3.js and Observable Framework</p>
+<p><small>Data sources: New York State Board of Elections, Dutchess County Board of Elections, and U.S. Census Bureau.</small></p>
+<style>
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--sans-serif);
+  margin: 4rem 0 8rem;
+  text-wrap: balance;
+  text-align: center;
+}
+
+.hero h1 {
+  margin: 1rem 0;
+  padding: 1rem 0;
+  max-width: none;
+  font-size: 10vw;
+  font-weight: 900;
+  line-height: 1;
+  background: linear-gradient(30deg, var(--theme-foreground-focus), currentColor);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero h2 {
+  margin: 0;
+  max-width: 34em;
+  font-size: 20px;
+  font-style: initial;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.hero a {
+  margin-top: 1.5rem;
+  font-weight: 600;
+}
+
+.hero p {
+  color: var(--theme-foreground-muted);
+}
+
+@media (min-width: 640px) {
+  .hero h1 {
+    font-size: 90px;
+  }
+}
+
+/* widens the main page content */
+main {
+  max-width: 900px;
+}
+
+/* Give the intro more room */
+main p,
+main h2,
+main ol {
+  max-width: none;
+}
+</style>
+</main>
+<footer id="observablehq-footer">
+<nav><a rel="next" href="./a7929e829bd4f146"><span>Presidential Voting Patterns in Dutchess County, New York (1996-2024)</span></a></nav>
+<div>Built with <a href="https://observablehq.com/" target="_blank" rel="noopener noreferrer">Observable</a> on <a title="2026-12-11T23:24:06">Dec 11, 2026</a>.</div>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="generator" content="Observable Framework v1.13.4">
+<title>Presidential Voting Patterns in Dutchess County, New York (1996-2024) | Dutchess County Voting</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&amp;display=swap" crossorigin>
+<link rel="preload" as="style" href="./_observablehq/theme-air,wide.67f4c7af.css">
+<link rel="preload" as="style" href="./_observablehq/stdlib/inputs.f7bf0e12.css">
+<link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&amp;display=swap" crossorigin>
+<link rel="stylesheet" type="text/css" href="./_observablehq/theme-air,wide.67f4c7af.css">
+<link rel="stylesheet" type="text/css" href="./_observablehq/stdlib/inputs.f7bf0e12.css">
+<link rel="modulepreload" href="./_observablehq/client.4e24e643.js">
+<link rel="modulepreload" href="./_observablehq/runtime.13bc3751.js">
+<link rel="modulepreload" href="./_observablehq/stdlib.3a5bae2b.js">
+<link rel="modulepreload" href="./_npm/d3@7.9.2/172963d6.js">
+<link rel="modulepreload" href="./_npm/htl@1.0.0/11521f02.js">
+<link rel="modulepreload" href="./_observablehq/stdlib/inputs.a43d632f.js">
+<link rel="modulepreload" href="./_npm/d3-dsv@3.0.2/4a4147a2.js">
+<link rel="modulepreload" href="./_npm/isoformat@0.2.1/604cb63b.js">
+<link rel="modulepreload" href="./_npm/d3-array@3.2.5/52d144d7.js">
+<link rel="modulepreload" href="./_npm/d3-axis@3.0.1/c0e5fbdf.js">
+<link rel="modulepreload" href="./_npm/d3-brush@3.0.1/321ca391.js">
+<link rel="modulepreload" href="./_npm/d3-chord@3.0.2/468a53d3.js">
+<link rel="modulepreload" href="./_npm/d3-color@3.1.1/91613843.js">
+<link rel="modulepreload" href="./_npm/d3-contour@4.0.3/8e79d948.js">
+<link rel="modulepreload" href="./_npm/d3-delaunay@6.0.6/d6c84ddb.js">
+<link rel="modulepreload" href="./_npm/d3-dispatch@3.0.2/a70bd0ef.js">
+<link rel="modulepreload" href="./_npm/d3-drag@3.0.1/47229f37.js">
+<link rel="modulepreload" href="./_npm/d3-ease@3.0.2/ca4f77fd.js">
+<link rel="modulepreload" href="./_npm/d3-fetch@3.0.2/eef84249.js">
+<link rel="modulepreload" href="./_npm/d3-force@3.0.1/c1b23a7b.js">
+<link rel="modulepreload" href="./_npm/d3-format@3.1.3/b1442952.js">
+<link rel="modulepreload" href="./_npm/d3-geo@3.1.2/e07dc79e.js">
+<link rel="modulepreload" href="./_npm/d3-hierarchy@3.1.3/d3b0a1aa.js">
+<link rel="modulepreload" href="./_npm/d3-interpolate@3.0.2/6de199be.js">
+<link rel="modulepreload" href="./_npm/d3-path@3.1.1/9eb769d3.js">
+<link rel="modulepreload" href="./_npm/d3-polygon@3.0.2/93595b54.js">
+<link rel="modulepreload" href="./_npm/d3-quadtree@3.0.2/80bafd54.js">
+<link rel="modulepreload" href="./_npm/d3-random@3.0.2/8bf3f736.js">
+<link rel="modulepreload" href="./_npm/d3-scale@4.0.3/d15d690b.js">
+<link rel="modulepreload" href="./_npm/d3-scale-chromatic@3.1.1/287966da.js">
+<link rel="modulepreload" href="./_npm/d3-selection@3.0.1/c4158eb5.js">
+<link rel="modulepreload" href="./_npm/d3-shape@3.2.1/a41eab18.js">
+<link rel="modulepreload" href="./_npm/d3-time@3.1.1/acaa76bc.js">
+<link rel="modulepreload" href="./_npm/d3-time-format@4.1.1/d561e9cd.js">
+<link rel="modulepreload" href="./_npm/d3-timer@3.0.2/ea7e7cf7.js">
+<link rel="modulepreload" href="./_npm/d3-transition@3.0.2/f861168f.js">
+<link rel="modulepreload" href="./_npm/d3-zoom@3.0.1/c1f09323.js">
+<link rel="icon" href="./_file/observable.1af93621.png" type="image/png" sizes="32x32">
+<script type="module">
+
+import {define} from "./_observablehq/client.4e24e643.js";
+import {registerFile} from "./_observablehq/stdlib.3a5bae2b.js";
+
+registerFile("./Municipalities_-4963616816456045979.geojson", {"name":"./Municipalities_-4963616816456045979.geojson","mimeType":"application/geo+json","path":"./_file/Municipalities_-4963616816456045979.ca566d0b.geojson","lastModified":1796098388019,"size":5277233});
+registerFile("./county_election_results.csv", {"name":"./county_election_results.csv","mimeType":"text/csv","path":"./_file/county_election_results.3a7f01ca.csv","lastModified":1795990446948,"size":1664});
+registerFile("./municipal_election_results.csv", {"name":"./municipal_election_results.csv","mimeType":"text/csv","path":"./_file/municipal_election_results.44e0e36c.csv","lastModified":1796098376239,"size":5272});
+registerFile("./voter_enrollment.csv", {"name":"./voter_enrollment.csv","mimeType":"text/csv","path":"./_file/voter_enrollment.c294d265.csv","lastModified":1796067739224,"size":2243});
+
+define({id: "288d74d0", inputs: ["FileAttachment"], outputs: ["countyResults"], body: (FileAttachment) => {
+const countyResults = FileAttachment("./county_election_results.csv").csv({typed: true})
+return {countyResults};
+}});
+
+define({id: "56827c8a", outputs: ["toVotes"], body: () => {
+const toVotes = value =>
+value == null || value === ""
+? null
+: Number(String(value).replaceAll(",", ""))
+return {toVotes};
+}});
+
+define({id: "a2392f3d", inputs: ["countyResults","toVotes"], outputs: ["electionLong"], body: (countyResults,toVotes) => {
+const electionLong = countyResults.flatMap(d => [
+  {year:Number(d.Year), party: "Democratic", votes: toVotes(d["Dem Votes"]), candidate: d["Democratic Candidate"]},
+  {year:Number(d.Year), party: "Republican", votes: toVotes(d["Rep Votes"]), candidate: d["Republican Candidate"]},
+  {year:Number(d.Year), party: "Other", votes: toVotes(d["Other Candidate Votes"]), candidate: "Multiple candidates"}
+])
+return {electionLong};
+}});
+
+define({id: "e3168616", outputs: ["partyChoices"], body: () => {
+const partyChoices = ["All Parties", "Democratic", "Republican", "Other"]
+return {partyChoices};
+}});
+
+define({id: "3e716f1c", inputs: ["view","Inputs","partyChoices"], outputs: ["selectElectionParty"], body: (view,Inputs,partyChoices) => {
+const selectElectionParty = view(Inputs.radio(partyChoices, {
+  label: "Select Party",
+  value: "All Parties"
+}));
+
+return {selectElectionParty};
+}});
+
+define({id: "e7031a8b", inputs: ["electionLong","selectElectionParty","d3","display"], body: (electionLong,selectElectionParty,d3,display) => {
+{
+  //filter for checkboxes
+  const filteredElection = electionLong.filter(d =>
+   selectElectionParty === "All Parties" || d.party === selectElectionParty);
+
+  //Determines which party categories should be displayed
+  const visibleParties = selectElectionParty === "All Parties"
+    ? ["Democratic", "Republican", "Other"]
+    : [selectElectionParty];
+  
+  //sets overall dimensions of chart
+  const width = 1000;
+  const height = 650;
+
+  //sets the margins around the chart; leaves room for axes and labels
+  const marginTop = 70;
+  const marginRight = 10;
+  const marginBottom = 60;
+  const marginLeft = 62;
+
+  //outerband scale; yx encodes the election yr
+  //postions ea/ election yr horizontally
+  const yx = d3.scaleBand() 
+    .domain(new Set(electionLong.map(d => d.year))) //gets unique election years from the transformed data
+    .rangeRound([marginLeft, width - marginRight])
+    .paddingInner(0.2);
+
+  //collects the three party categories
+  const party = new Set(electionLong.map(d => d.party));
+
+  //inner band scale: positions the parties within ea yr group
+  //uses democratic, Republican, and other as the categories
+  const x = d3.scaleBand()
+    .domain(visibleParties)
+    .rangeRound([0, yx.bandwidth()])
+    .padding(0.02);
+  
+//assigns color to ea party
+  const color = d3.scaleOrdinal()
+    .domain(["Democratic", "Republican", "Other"])
+    .range(["blue", "red", "green"])
+
+//vertical scale: translate vote totals into vertical positions
+  const y = d3.scaleLinear()
+    .domain([0, d3.max(electionLong, d => d.votes)]).nice()
+    .rangeRound([height - marginBottom, marginTop]);
+
+//creates the SVG container
+  const svg = d3.create("svg")
+    .attr("width", width)
+    .attr("height", height);
+
+//appends a group for each election year, and a rect for each party
+  svg.append("g")
+    .selectAll()
+    .data(d3.group(filteredElection, d => d.year))
+    .join("g")
+      .attr("transform", ([year]) => `translate(${yx(year)},0)`)
+    .selectAll()
+    .data(([, d]) => d)
+    .join("rect")
+      .attr("x", d => x(d.party)) //sets the horizontal position of ea bar using the inner scale
+      .attr("y", y(0)) //sets ea bar at the bottom of the chart
+      .attr("width", x.bandwidth()) //gives ea bar the width assigned by the inner band scale
+      .attr("height", 0)//starts ea bar with no height
+      .attr("fill", d => color(d.party)) //colors ea bar according to its party
+      .on("mouseover", function(){ //changes the bar's color when the mouse moves over it
+        d3.select(this) //selects the specific bar being hovered over
+          .transition() //creates smooth visual transition
+          .attr("fill", "#333333"); //changes bar to the hover color
+      })
+      .on("mouseout", function(){ //restores the original party color when mouse leaves bar
+        d3.select(this)
+          .transition()
+          .attr("fill", d => color(d.party)); //uses the party color scale to restore 
+      })      
+    
+    //animates the bars as they rise to their actual heights
+    .transition()
+    .duration(1010)
+    .ease(d3.easeCubicOut)
+    .attr("y", d => y(d.votes))
+    .attr("height", d => y(0) - y(d.votes))
+    .attr("fill-opacity", 0.9) //slightly reduces opacity of all bars
+    
+   //adds tooltip
+      .selection()
+      .append("title")
+      .text(function(d){
+        return `Year: ${d.year}
+        Party: ${d.party}
+        Candidate: ${d.candidate}
+        Votes: ${d.votes.toLocaleString()}`;
+      });
+
+  //sets up color legend
+  const parties = ["Democratic", "Republican", "Other"];
+
+  //creates group to hold legend
+  const legend = svg.append("g")
+    .attr("transform", "translate(740, 0)");
+
+  //creates a small colored square for ea party
+  legend.selectAll("rect")
+    .data(parties)
+    .join("rect")
+    .attr("x", 0)
+    .attr("y", (d, i) => i * 25)
+    .attr("width", 12)
+    .attr("height", 12)
+    .attr("fill", d => color(d));
+
+  //adds party names next to squares
+  legend.selectAll("text")
+    .data(parties)
+    .join("text")
+    .attr("x", 18)
+    .attr("y", (d, i) => i * 25 + 10)
+    .text(d => d)
+    .attr("font-size", 14);
+  
+  //appends the horizontal axis
+  svg.append("g")
+    .attr("transform", `translate(0, ${height - marginBottom})`)
+    .call(d3.axisBottom(yx).tickSizeOuter(0))
+    .style("font-size", "14px");
+
+  //adds horizontal axis title
+  svg.append("text")
+    .attr("x", width / 2)
+    .attr("y", height - 8)
+    .attr("text-anchor", "middle")
+    .attr("font-size", "14px")
+    .style("font-weight", "bold")
+    .text("Election Year");
+
+  //appends the vertical axis
+  svg.append("g")
+    .attr("transform", `translate(${marginLeft}, 0)`)
+    .call(d3.axisLeft(y).ticks(null, "s"))
+    .style("font-size", "14px");
+
+  //adds the vertical axis title at the top
+  svg.append("text")
+    .attr("x", 8)
+    .attr("y", 35)
+    .attr("text-anchor", "start")
+    .attr("font-size", "14px")
+    .style("font-weight", "bold")
+    .text("Votes (thousands)");
+
+  display(svg.node());//displays the chart    
+  
+}
+}});
+
+define({id: "30dce439", inputs: ["html","display"], body: async (html,display) => {
+display(await(
+html.fragment`<p style="font-size: 0.85rem; color: #101211;">
+  <Strong>Source: New York State Board of Elections</Strong>
+ </p>`
+))
+}});
+
+define({id: "df025757", inputs: ["FileAttachment"], outputs: ["voterEnrollment"], body: (FileAttachment) => {
+const voterEnrollment = FileAttachment("./voter_enrollment.csv").csv({typed: true})
+return {voterEnrollment};
+}});
+
+define({id: "269b159a", inputs: ["voterEnrollment","toVotes"], outputs: ["enrollmentLong"], body: (voterEnrollment,toVotes) => {
+const enrollmentLong = voterEnrollment.flatMap(d => [
+  {year: Number(d.Year), party: "Democratic", enrollment: toVotes(d.Democratic)},
+  {year: Number(d.Year), party: "Republican", enrollment: toVotes(d.Republican)}
+])
+return {enrollmentLong};
+}});
+
+define({id: "ef431968", outputs: ["partyOptions"], body: () => {
+const partyOptions = ["Democratic", "Republican"]
+return {partyOptions};
+}});
+
+define({id: "21c14862", inputs: ["view","Inputs"], outputs: ["selectEnrollmentParty"], body: (view,Inputs) => {
+const selectEnrollmentParty = view(Inputs.radio(
+  ["Both", "Democratic", "Republican"],
+  {
+    label: "Select Party",
+    value: "Both"
+  }
+));
+return {selectEnrollmentParty};
+}});
+
+define({id: "22983eef", inputs: ["enrollmentLong","selectEnrollmentParty","d3","display"], body: (enrollmentLong,selectEnrollmentParty,d3,display) => {
+{
+  //filter for checkboxes
+  const filteredEnrollment = enrollmentLong.filter(d => 
+  selectEnrollmentParty === "Both" || d.party === selectEnrollmentParty);
+  
+  //chart's dimensions
+  const width = 1100;
+  const height = 630;
+  const marginTop = 70;
+  const marginRight = 20;
+  const marginBottom = 50;
+  const marginLeft = 85;
+
+  //creates the positional scales
+  const x = d3.scaleLinear()
+    .domain(d3.extent(enrollmentLong, d => d.year))
+    .range([marginLeft, width - marginRight]);
+
+  const y = d3.scaleLinear()
+    .domain([0, d3.max(enrollmentLong, d => d.enrollment)]).nice()
+    .range([height - marginBottom, marginTop]);
+  
+  //assigns color to ea party
+  const color = d3.scaleOrdinal()
+    .domain(["Democratic", "Republican"])
+    .range(["blue", "red"])
+
+  //creates SVG 
+  const svg = d3.create("svg")
+    .attr("width", width)
+    .attr("height", height)
+    .attr("style", "display: block; max-width: 100%; height: auto; overflow: visible; font: 10px sans-serif;")
+
+  //adds horizontal axis
+  svg.append("g")
+    .attr("transform",`translate(0,${height - marginBottom})`)
+    .call(d3.axisBottom(x).ticks(width / 80).tickSizeOuter(0).tickFormat(d3.format("d")))
+    .style("font-size", "14px");
+
+  //adds horizontal axis title
+  svg.append("text")
+    .attr("x", width / 2)
+    .attr("y", height -2)
+    .attr("text-anchor", "middle")
+    .attr("font-size", "13px")
+    .style("font-weight", "bold")
+    .text("Year");
+
+  //adds vertical axis
+  svg.append("g")
+    .attr("transform", `translate(${marginLeft},0)`)
+    .style("font-size", "14px")
+    .call(d3.axisLeft(y))
+    .call(g => g.select(".domain").remove())
+    .call(g => g.selectAll(".tick line").clone() //clones the axis tick lines to create gridline; makes it easier to compare data
+         .attr("x2", width - marginLeft - marginRight)
+          .attr("stroke-opacity", 0.1))
+    .call(g => g.append("text") //adds vertical axis title
+         .attr("x", -marginLeft)
+         .attr("y", 45)
+         .attr("fill", "currentColor")
+         .attr("text-anchor", "start")
+          .attr("font-size", "13px")
+          .style("font-weight", "bold")
+         .text("Total Voter Enrollment"));
+  
+  //sets up color legend
+  const parties = ["Democratic", "Republican"];
+
+  //creates group to hold legend
+  const legend = svg.append("g")
+    .attr("transform", "translate(900, 5)");
+
+  //creates a short colored line for ea party
+  legend.selectAll("line")
+    .data(parties)
+    .join("line")
+    .attr("x1", 0)
+    .attr("x2", 25)
+    .attr("y1", (d, i) => i * 25)
+    .attr("y2", (d, i) => i * 25)
+    .attr("stroke", d => color(d))
+    .attr("stroke-width", 3);
+
+  //adds party names next to lines
+  legend.selectAll("text")
+    .data(parties)
+    .join("text")
+    .attr("x", 35)
+    .attr("y", (d, i) => i * 25 + 5)
+    .text(d => d)
+    .attr("font-size", 14);
+
+  //computes the points
+  const points = filteredEnrollment.map((d) => [x(d.year), y(d.enrollment), d.party]);
+
+  //groups points by series
+  const groups = d3.rollup(points, v => Object.assign(v, {z: v[0][2]}), d => d[2]); //keeps ea group's points together and assigns party name to z; tells D3 to group points by third value,which is party name
+
+  //draws the lines
+  const line = d3.line();
+  
+  const path = svg.append("g")
+    .attr("fill", "none")
+    .attr("stroke-width", 2)
+    .attr("stroke-linejoin", "round")
+    .attr("stroke-linecap", "round")
+    .selectAll("path")
+    .data(groups.values())
+    .join("path")
+      .attr("stroke", d => color(d.z))
+      .attr("d", line)
+      .each(function() { 
+        const length = this.getTotalLength();
+
+        d3.select(this)
+          .attr("stroke-dasharray", length)
+          .attr("stroke-dashoffset", length)
+          .transition()
+          .duration(2010)
+          .ease(d3.easeLinear)
+          .attr("stroke-dashoffset", 0);
+    
+      });
+
+  //adds dots at each election year
+  svg.append("g")
+    .selectAll("circle")
+    .data(filteredEnrollment)
+    .join("circle")
+      .attr("cx", d => x(d.year))
+      .attr("cy", d => y(d.enrollment))
+      .attr("r", 4)
+      .attr("fill", d => color(d.party))
+    .append("title")
+      .text(d =>`Enrolled voters: ${d.enrollment.toLocaleString()}`);
+
+  //displays the chart
+  display(svg.node()); 
+  
+  
+}
+}});
+
+define({id: "a5511eb9", inputs: ["html","display"], body: async (html,display) => {
+display(await(
+html.fragment`<p style="font-size: 0.85rem; color: #101211;">
+  <Strong>Historical Data Note:</Strong>
+New York State Board of Elections reports from 1996-2004 do not specify whether enrollment totals include inactive voters. To maintain consistency across the dataset, total voter enrollment was used for all years, including 2008 onward, rather than limiting later figures to active voters only. 
+Source: New York State Board of Elections`
+))
+}});
+
+define({id: "4245f4ad", inputs: ["FileAttachment"], outputs: ["municipalResults"], body: (FileAttachment) => {
+const municipalResults = FileAttachment("./municipal_election_results.csv").csv({typed: true})
+return {municipalResults};
+}});
+
+define({id: "22979df5", inputs: ["FileAttachment"], outputs: ["municipalBoundaries"], body: (FileAttachment) => {
+const municipalBoundaries = FileAttachment("./Municipalities_-4963616816456045979.geojson").json()
+return {municipalBoundaries};
+}});
+
+define({id: "c8707a00", inputs: ["municipalResults"], outputs: ["municipalResultsClean"], body: (municipalResults) => {
+const municipalResultsClean = municipalResults.map(d => ({
+  ...d,
+  demShare: Number(String(d["Democratic Vote Share"]).replace("%", "")),
+  repShare: Number(String(d["Republican Vote Share"]).replace("%", ""))
+}))
+return {municipalResultsClean};
+}});
+
+define({id: "f8d5fe3f", inputs: ["municipalBoundaries","municipalResultsClean"], outputs: ["municipalitiesForMap"], body: (municipalBoundaries,municipalResultsClean) => {
+const municipalitiesForMap = municipalBoundaries.features
+  .filter(d => !d.properties.NAME.includes("VILLAGE"))
+  .map(d => {
+    const boundaryNAME = d.properties.NAME;
+
+    const csvNAME = ({
+      "POUGHKEEPSIE": "Town of Poughkeepsie",
+      "POUGHKEEPSIE CITY": "City of Poughkeepsie",
+      "BEACON CITY": "City of Beacon"
+    }) [boundaryNAME] || boundaryNAME;
+
+    return {
+      feature: d,
+      municipality: csvNAME, 
+      results: municipalResultsClean.filter(
+        r => r.Municipality.toUpperCase() === csvNAME.toUpperCase()
+      )
+      
+    };
+  })
+return {municipalitiesForMap};
+}});
+
+define({id: "84f8f376", inputs: ["municipalitiesForMap"], outputs: ["map1996"], body: (municipalitiesForMap) => {
+const map1996 = municipalitiesForMap.map(d => {
+  const result = d.results.find(r => Number(r.Year) === 1996);
+
+  return {
+    ...d.feature,
+    properties: {
+      ...d.feature.properties,
+      municipality: d.municipality,
+      demShare: result.demShare,
+      repShare: result.repShare,
+      winningCandidate: Number(result["Democratic Votes"]) >
+        Number(result["Republican Votes"])
+          ? result["Democratic Candidate"]
+          : result["Republican Candidate"],
+      winner: result.demShare > result.repShare
+        ? "Democratic"
+        : "Republican",
+      margin: Math.abs(result.demShare - result.repShare)
+      
+    }
+  };
+})
+return {map1996};
+}});
+
+define({id: "14619b3d", inputs: ["municipalitiesForMap"], outputs: ["map2024"], body: (municipalitiesForMap) => {
+const map2024 = municipalitiesForMap.map(d => {
+  const result = d.results.find(r => Number(r.Year) === 2024);
+
+  return {
+    ...d.feature,
+    properties: {
+      ...d.feature.properties,
+      municipality: d.municipality,
+      demShare: result.demShare,
+      repShare: result.repShare,
+      winner: result.demShare > result.repShare
+        ? "Democratic"
+        : "Republican",
+      margin: Math.abs(result.demShare - result.repShare)
+      
+    }
+  };
+})
+return {map2024};
+}});
+
+define({id: "dd8b2159", inputs: ["view","Inputs"], outputs: ["selectedMapYear"], body: (view,Inputs) => {
+const selectedMapYear = view(Inputs.radio(
+  ["1996", "2024"],
+  {
+    label: "Election Year", 
+    value: "1996"
+  }
+));
+return {selectedMapYear};
+}});
+
+define({id: "20d5e0f5", inputs: ["view","Inputs"], outputs: ["selectedMapParty"], body: (view,Inputs) => {
+const selectedMapParty = view(Inputs.radio(
+  ["Democratic", "Republican"],
+  {label: "Political Party", value: "Democratic"}
+));
+return {selectedMapParty};
+}});
+
+define({id: "17dc3a62", inputs: ["view","Inputs","map2024"], outputs: ["selectedMapMunicipality"], body: (view,Inputs,map2024) => {
+const selectedMapMunicipality = view(Inputs.select( //creates dropdown menu 
+  ["All", ...map2024.map(d => d.properties.municipality).sort()],//puts names in alphabetical order
+  {label: "Municipality", value: "All"}
+));
+return {selectedMapMunicipality};
+}});
+
+define({id: "f53596c2", inputs: ["selectedMapYear","map1996","map2024","selectedMapParty","d3","selectedMapMunicipality","display"], body: (selectedMapYear,map1996,map2024,selectedMapParty,d3,selectedMapMunicipality,display) => {
+//chooses the map data based on the selected election year
+{
+const mapData = selectedMapYear === "1996" ? map1996 : map2024;
+
+//Choose the vote-share value based on the selected party
+const share = d => selectedMapParty === "Democratic"
+  ? d.properties.demShare
+  : d.properties.repShare;
+
+//Choose the matching color palette
+const colorScheme = selectedMapParty === "Democratic"
+  ? d3.schemeBlues[9]
+  : d3.schemeReds[9];
+
+//Create the color scale
+const color = d3.scaleQuantize([20, 80], colorScheme);
+
+//Sets map dimensions
+const width = 800;
+const height = 600;
+const mapTop = 60;
+
+//Prepare the geographic data
+const geoData = {
+  type: "FeatureCollection",
+  features: mapData
+};
+
+  //Creates the geographic projection and path generator
+  const projection = d3.geoMercator()
+    .fitExtent([[0, mapTop], [width, height]], geoData); 
+
+  const path = d3.geoPath(projection);
+
+  //creates the SVG
+  const svg = d3.create("svg")
+    .attr("width", width)
+    .attr("height", height);
+
+  //Draws municipality boundaries
+  svg.selectAll("path")
+    .data(mapData)
+    .join("path")
+    .attr("d", path)
+    .attr("fill", d => color(share(d)))
+    .attr("stroke", "#171515")
+    .attr("stroke-width", 0.9)
+
+  //Highlight the selected municipality
+  .attr("opacity", d =>
+       selectedMapMunicipality === "All" ||
+       d.properties.municipality === selectedMapMunicipality
+          ? 1
+          : 0.25
+       )
+    
+  //add the hover tooltip
+  .append("title")
+  .text(d =>
+       `${d.properties.municipality}
+${selectedMapParty} vote share: ${share(d).toFixed(2)}%`);
+
+//Adds a color legend
+const legendWidth = 230;
+
+const legend = svg.append("g")
+  .attr("transform", "translate(10, 90)");
+
+  //Legend title
+  legend.append("text")
+    .attr("x", 0)
+    .attr("y", 0)
+    .attr("font-size", "12px")
+    .attr("font-weight", "bold")
+    .text(`${selectedMapParty} Vote Share (%)`);
+
+    //Color rectangles
+    legend.selectAll("rect")
+      .data(colorScheme)
+      .join("rect")
+      .attr("x", (d, i) => i * (legendWidth / colorScheme.length))
+      .attr("y", 8)
+      .attr("width", legendWidth / colorScheme.length + 0.5)
+      .attr("height", 12)
+      .attr("fill", d => d);
+
+      //Percentage labels
+      legend.selectAll(".legend-label")
+        .data([20, 40, 60, 80])
+        .join("text")
+        .attr("class", "legend-label")
+        .attr("x", d => ((d - 20) / 60) * legendWidth)
+        .attr("y", 35)
+        .attr("text-anchor", (d, i) =>
+          i === 0 ? "start" : i === 3 ? "end" : "middle")
+        .attr("font-size", "11px")
+        .text(d => `${d}%`);
+
+  //Adds a title that updates with the selected year and party
+  svg.append("text")
+    .attr("x", width / 2)
+    .attr("y", 25)
+    .attr("text-anchor", "middle")
+    .attr("font-size", "18px")
+    .attr("font-weight", "bold")
+    .text(`${selectedMapParty} Presidential Vote Share by Municipality in Dutchess County (${selectedMapYear})`);
+
+  display(svg.node());
+
+}
+}});
+
+define({id: "29cbad6b", inputs: ["html","display"], body: async (html,display) => {
+display(await(
+html.fragment`<p style="font-size: 0.85rem; color: #101211;">
+  <Strong>Source: Dutchess County Board of Elections</Strong>
+</p>`
+))
+}});
+
+</script>
+</head>
+<body>
+<input id="observablehq-sidebar-toggle" type="checkbox" title="Toggle sidebar">
+<label id="observablehq-sidebar-backdrop" for="observablehq-sidebar-toggle"></label>
+<nav id="observablehq-sidebar">
+  <ol>
+    <label id="observablehq-sidebar-close" for="observablehq-sidebar-toggle"></label>
+    <li class="observablehq-link"><a href="./">Dutchess County Voting</a></li>
+  </ol>
+  <ol>
+    <li class="observablehq-link observablehq-link-active"><a href="./a7929e829bd4f146">Presidential Voting Patterns in Dutchess County, New York (1996-2024)</a></li>
+  </ol>
+</nav>
+<script>{const e=document.querySelector("#observablehq-sidebar"),o=document.querySelector("#observablehq-sidebar-toggle"),r=sessionStorage.getItem("observablehq-sidebar");r?o.checked=r==="true":o.indeterminate=!0;for(const t of document.querySelectorAll("#observablehq-sidebar summary")){const s=t.parentElement;switch(sessionStorage.getItem(`observablehq-sidebar:${t.textContent}`)){case"true":s.open=!0;break;case"false":s.classList.contains("observablehq-section-active")||(s.open=!1);break}}addEventListener("beforeunload",()=>sessionStorage.setItem("observablehq-sidebar-scrolly",`${e.scrollTop}`));const a=sessionStorage.getItem("observablehq-sidebar-scrolly");a!=null&&(e.style.cssText="overflow: hidden;",e.scrollTop=+a,e.style.cssText="");}</script>
+<div id="observablehq-center">
+<aside id="observablehq-toc" data-selector="h1:not(:first-of-type)[id], h2:first-child[id], :not(h1) + h2[id]">
+<nav>
+<div>Contents</div>
+<ol>
+<li class="observablehq-secondary-link"><a href="#visualization-1-presidential-election-results">Visualization 1: Presidential Election Results</a></li>
+<li class="observablehq-secondary-link"><a href="#visualization-2-voter-enrollment">Visualization 2: Voter Enrollment</a></li>
+<li class="observablehq-secondary-link"><a href="#visualization-3-municipal-maps">Visualization 3: Municipal Maps</a></li>
+<li class="observablehq-secondary-link"><a href="#conclusion">Conclusion</a></li>
+</ol>
+</nav>
+</aside>
+<main id="observablehq-main" class="observablehq">
+<p class="viewing-note">
+  <em>For the best viewing experience, collapse the left sidebar. This will expand the available viewing area and help prevent visualizations from overlapping.</em>
+</p>
+<hr>
+<h1 id="presidential-voting-patterns-in-dutchess-county-new-york-1996-2024" tabindex="-1"><a class="observablehq-header-anchor" href="#presidential-voting-patterns-in-dutchess-county-new-york-1996-2024">Presidential Voting Patterns in Dutchess County, New York (1996-2024)</a></h1>
+<p><em>How have presidential voting patterns in Dutchess County changed from 1996 to 2024?</em></p>
+<div class="observablehq observablehq--block"><!--:288d74d0:--></div>
+<div class="observablehq observablehq--block"><!--:56827c8a:--></div>
+<div class="observablehq observablehq--block"><!--:a2392f3d:--></div>
+<div class="observablehq observablehq--block"><!--:e3168616:--></div>
+<p><strong>Dutchess County's Background:</strong> Before examining presidential voting patterns, it is helpful to consider how Dutchess County has changed over time. According to the U.S. Census Bureau, the county's population increased from <strong>259,462 in 1990</strong> to <strong>280,150 in 2000</strong>, reaching <strong>297,488 in 2010</strong> before declining slightly to <strong>295,911 in 2020</strong>. The county also experienced a gradual increase in median age, from <strong>33.4 in 1990</strong> to <strong>42.7 in 2020</strong>, while the share of residents aged 65 and older increased from <strong>11.4%</strong> to <strong>18.5%</strong>. These demographic changes provide additional context for understanding the county during the period covered by this project.</p>
+<h1 id="visualization-1-presidential-election-results" tabindex="-1"><a class="observablehq-header-anchor" href="#visualization-1-presidential-election-results">Visualization 1: Presidential Election Results</a></h1>
+<p>Presidential election results offer a starting point for understanding how Dutchess County's political landscape has changed over time. Comparing the votes received by Democratic, Republican, and "Other" candidates from 1996 to 2024 provides an overview of how voting patterns have shifted across elections.</p>
+<p><strong>How to read the chart:</strong> The chart shows the number of votes received by Democratic, Republican, and other presidential candidates in each election year. Votes for all third-party candidates were grouped into a single "Other" category.</p>
+<p><strong>How to explore the chart:</strong> Use the buttons to view all parties or focus on one party. Hover over a bar to see the candidate's name and vote total.</p>
+<div class="observablehq observablehq--block"><!--:3e716f1c:--></div>
+<p><strong>Presidential Voting Trends in Dutchess County, New York (1996-2024)</strong></p>
+<div class="observablehq observablehq--block"><!--:e7031a8b:--></div>
+<div class="observablehq observablehq--block"><observablehq-loading></observablehq-loading><!--:30dce439:--></div>
+<p><strong>Observations:</strong> The presidential election results show several shifts in the distribution of votes across the eight election cycles. In 1996, Democratic candidates received more votes than Republican candidates, while "Other" candidates collectively received a noticeably larger share of the vote than in later elections. In 2000 however, Democratic and Republican candidates received nearly identical vote totals, followed by a Republican lead in 2004. Beginning in 2008, Democratic candidates received more votes than Republican candidates in each subsequent election, although the difference was relatively small in 2016. The gap became more pronounced in 2020 and remained visible in 2024. Overall, votes for "Other" candidates declined considerably after 1996 and represented a smaller portion of the vote in later elections.</p>
+<hr>
+<div class="observablehq observablehq--block"><!--:df025757:--></div>
+<div class="observablehq observablehq--block"><!--:269b159a:--></div>
+<div class="observablehq observablehq--block"><!--:ef431968:--></div>
+<h1 id="visualization-2-voter-enrollment" tabindex="-1"><a class="observablehq-header-anchor" href="#visualization-2-voter-enrollment">Visualization 2: Voter Enrollment</a></h1>
+<p>Countywide election results show how people voted, but they do not tell the whole story of the county's political composition. Voter enrollment offers another perspective by demonstrating how Democratic and Republican registration has changed over time.</p>
+<p><strong>How to read the chart:</strong> The chart shows Democratic and Republican voter enrollment in Dutchess County over time. Third-party enrollment was excluded due to inconsistent reporting in historical records.</p>
+<p><strong>How to explore the chart:</strong> Use the buttons to view both parties or focus on one party at a time. Hover over a point to see the enrollment total.</p>
+<div class="observablehq observablehq--block"><!--:21c14862:--></div>
+<p><strong>Democratic and Republican Voter Enrollment in Dutchess County, 1996-2024</strong></p>
+<div class="observablehq observablehq--block"><!--:22983eef:--></div>
+<div class="observablehq observablehq--block"><observablehq-loading></observablehq-loading><!--:a5511eb9:--></div>
+<p><strong>Observations:</strong> Voter enrollment trends reveal a different pattern from the presidential election results. Democratic enrollment increased substantially over the period, rising from <strong>41,853 voters in 1996</strong> to <strong>86,210 in 2024</strong>. Republican enrollment, which was higher at the beginning of the period, remained somewhat stable, with some fluctuations, and a modest increase toward the end. Democratic enrollment surpassed Republican enrollment between 2004 and 2008, and the difference between the two became more pronounced in subsequent years. Overall, these trends provide additional context for examining the changes in presidential voting patterns shown in the previous chart.</p>
+<hr>
+<div class="observablehq observablehq--block"><!--:4245f4ad:--></div>
+<div class="observablehq observablehq--block"><!--:22979df5:--></div>
+<div class="observablehq observablehq--block"><!--:c8707a00:--></div>
+<div class="observablehq observablehq--block"><!--:f8d5fe3f:--></div>
+<div class="observablehq observablehq--block"><!--:84f8f376:--></div>
+<div class="observablehq observablehq--block"><!--:14619b3d:--></div>
+<h1 id="visualization-3-municipal-maps" tabindex="-1"><a class="observablehq-header-anchor" href="#visualization-3-municipal-maps">Visualization 3: Municipal Maps</a></h1>
+<p>Although countywide election results show broader voting patterns, they do not reveal how political support varies across individual municipalities. To explore these geographic differences, this map compares municipal presidential vote shares in 1996 and 2024, the earliest and most recent election years included in this study. This comparison provides a snapshot of how the geographic distribution of Democratic and Republican support changed over this period.</p>
+<p><strong>How to read the maps:</strong> The map shows the selected party's share of the Democratic and Republican presidential votes in each municipality. Darker shades indicate a higher vote share for the selected party, while lighter shades indicate a lower vote share. Select a municipality to highlight it and explore its results.</p>
+<p><strong>How to explore the map:</strong> Use the buttons to select an election year and political party. Use the dropdown menu to select a municipality. Select "All" to view the entire county. Hover over a municipality to see the selected party's vote share.</p>
+<div class="observablehq observablehq--block"><!--:dd8b2159:--></div>
+<div class="observablehq observablehq--block"><!--:20d5e0f5:--></div>
+<div class="observablehq observablehq--block"><!--:17dc3a62:--></div>
+<div class="observablehq observablehq--block"><!--:f53596c2:--></div>
+<div class="observablehq observablehq--block"><observablehq-loading></observablehq-loading><!--:29cbad6b:--></div>
+<p><strong>Observations:</strong> Comparing the municipal results from 1996 and 2024 reveals differences in how presidential voting patterns changed across Dutchess County. Several municipalities had higher Democratic vote shares in 2024, including Red Hook, Rhinebeck, Beacon, the City of Poughkeepsie, and Washington. Red Hook, for example, saw its Democratic vote share increase from <strong>53.36% in 1996</strong> to <strong>67.96% in 2024</strong>. Dover, however, moved in the opposite direction, with its Democratic share declining from <strong>53.42% to 38.81%</strong>, and its Republican vote share increasing from <strong>46.58% to 61.19%</strong>. These contrasting examples demonstrate how voting patterns can differ significantly from one municipality to another, highlighting the distinct shifts in party support across the county.</p>
+<hr>
+<h1 id="conclusion" tabindex="-1"><a class="observablehq-header-anchor" href="#conclusion">Conclusion</a></h1>
+<p>This project examined how presidential voting patterns in Dutchess County changed between 1996 and 2024 by looking at countywide election results, voter enrollment, and municipal vote shares. Overall, the results reveal a significant shift toward Democratic candidates in countywide presidential elections, particularly from 2008 onward, while votes for third-party candidates became a smaller part of the overall results. Voter enrollment followed a similar pattern, with Democratic enrollment increasing and eventually surpassing Republican enrollment. However, the municipal maps show that these changes were not consistent across the county. Although municipalities such as Red Hook and Rhinebeck, witnessed considerable increases in Democratic vote share, others, such as Dover, shifted toward Republican candidates. As a whole, these findings reveal similar shifts in countywide presidential voting and party enrollment toward the Democratic Party, particularly beginning in the mid-to-late 2000s; however, municipal-level results demonstrate that this broader trend did not occur uniformly across Dutchess County.</p>
+<p><strong>Limitations and Future Research:</strong> One limitation of this project is its time frame, which only covers presidential elections from 1996 to 2024. Although this covers eight election cycles, it does not however, capture the county's earlier political history. If additional historical election records become available, future research could expand the time frame to include earlier elections and provide a broader perspective on how presidential voting patterns in Dutchess County have shifted over time.</p>
+<p><strong>Data Sources and Time Frame:</strong> The data used in this project were collected from the New York State Board of Elections, the Dutchess County Board of Elections, and the U.S. Census Bureau. The time frame, 1996-2024, was selected based on the availability of digitized presidential election results, with 1996 representing the earliest available for this analysis.</p>
+<hr>
+<hr>
+<p><strong>References</strong></p>
+<p>Dutchess County. (n.d.). Dutchess county GIS open data. Dutchess County GIS Open Data (via ArcGIS Hub). Retrieved December 10, 2026, from <a href="https://opendata-dcny.hub.arcgis.com/" target="_blank" rel="noopener noreferrer">https://opendata-dcny.hub.arcgis.com/</a></p>
+<p>Election results — Dutchess elections. (2020, February 4).Dutchess Elections. <a href="https://elections.dutchessny.gov/election-results/" target="_blank" rel="noopener noreferrer">https://elections.dutchessny.gov/election-results/</a></p>
+<p>New York State Board of Elections. (n.d.). New York State Board of Elections. New York State Board of Elections. Retrieved December 10, 2026, from <a href="https://elections.ny.gov/" target="_blank" rel="noopener noreferrer">https://elections.ny.gov/</a></p>
+<p>US Census Bureau. (2025). Census.Gov. Census.Gov. <a href="https://www.census.gov/" target="_blank" rel="noopener noreferrer">https://www.census.gov/</a></p>
+<style>
+.observablehq p {
+  max-width: 800px;
+}
+
+.viewing-note {
+  font-size: 1rem;
+  color: black;
+  text-align: left;
+  margin: 0.1rem 0 1rem;
+}
+</style></main>
+<footer id="observablehq-footer">
+<nav><a rel="prev" href="./"><span>Dutchess County Voting</span></a></nav>
+<div>Built with <a href="https://observablehq.com/" target="_blank" rel="noopener noreferrer">Observable</a> on <a title="2026-12-11T23:24:06">Dec 11, 2026</a>.</div>
+</footer>
+</div>
+</body>
+</html>
